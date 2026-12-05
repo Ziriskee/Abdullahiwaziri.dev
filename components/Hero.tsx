@@ -35,7 +35,7 @@ export function Hero() {
                 />
               </span>
               <br />
-              <span className="text-3xl font-bold text-slate-fg sm:text-5xl lg:text-[3.25rem]">
+              <span className="text-3xl font-bold text-slate-fg sm:text-5xl lg:text-[3.20rem]">
                 I'm a{" "}
                 <span className="whitespace-nowrap">
                   <TypingRoles roles={site.roles} />
