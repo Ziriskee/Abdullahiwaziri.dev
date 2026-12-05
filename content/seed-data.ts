@@ -90,6 +90,62 @@ export const projectSeed = [
     featured: false,
     sortOrder: 4,
   },
+  {
+    slug: "siwes-management",
+    title: "SIWES Management System",
+    tagline:
+      "A comprehensive platform for managing student industrial work experience schemes",
+    summary:
+      "A full-stack web application connecting interns, instructors, and admins to streamline task assignments, scheduling, and document generation.",
+    description:
+      "Built during my SIWES internship, this system replaces manual processes with a centralized dashboard. It features passwordless magic-link authentication, role-based access control, automated PDF document generation, and real-time messaging. The frontend is a Vite + React SPA, while the backend is a robust Django REST API with PostgreSQL.",
+    category: "Web App",
+    stack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Django",
+      "PostgreSQL",
+      "Django REST Framework",
+    ],
+    highlights: [
+      "Passwordless magic-link authentication with httpOnly session cookies",
+      "Automated PDF generation for acceptance letters and codes of conduct",
+      "Role-based dashboards for Admins, Instructors, and Interns",
+      "Real-time messaging and idempotent notification system",
+    ],
+    coverUrl: "siwes-management.png", 
+    liveUrl: "https://siwes-earlycode.vercel.app/",
+    repoUrl: "", 
+    year: 2026,
+    role: "Full-Stack Developer",
+    featured: true,
+    sortOrder: 5,
+  },
+  {
+    slug: "plantguide",
+    title: "Plantguide",
+    tagline: "A Nigerian-first digital field guide for growing food and herbs",
+    summary:
+      "A Next.js application providing clear, plain-language growing instructions, companion planting advice, and traditional use context.",
+    description:
+      "Plantguide is designed to be easy to read and trust. It features a dark-by-default theme, a daily-seeded hero pager, and strict editorial standards that separate horticultural advice from traditional use. The data is strictly typed and validated at build time to ensure completeness and prevent broken links or missing information.",
+    category: "Web App",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    highlights: [
+      "Build-time data validation ensuring 100% content completeness",
+      "Nigerian-first scope with state-specific growing windows",
+      "Accessible, plain-language design with dark/light theme toggle",
+      "Dynamic sitemap generation and optimized image loading states",
+    ],
+    coverUrl: "plantguide.png", 
+    liveUrl: "https://plant-guide-ecru.vercel.app/", 
+    repoUrl: "https://github.com/Ziriskee/PlantGuide",
+    year: 2026,
+    role: "Frontend Developer",
+    featured: true,
+    sortOrder: 6,
+  },
 ];
 
 export const certificateSeed = [
