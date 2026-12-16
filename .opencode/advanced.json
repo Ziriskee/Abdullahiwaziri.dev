@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "setupDate": "2026-12-16",
+  "languages": [
+    "node",
+    "markdown"
+  ],
+  "framework": "nextjs",
+  "packageManager": "npm",
+  "agents": [
+    "backend-developer",
+    "frontend-developer",
+    "fullstack-developer",
+    "websocket-engineer",
+    "typescript-pro",
+    "javascript-pro",
+    "react-specialist",
+    "vue-expert",
+    "angular-architect",
+    "nextjs-developer",
+    "devops-engineer",
+    "code-reviewer",
+    "build-engineer",
+    "dependency-manager",
+    "docs-writer",
+    "git-workflow-manager",
+    "test-writer",
+    "technical-writer"
+  ],
+  "skills": [
+    "git-release",
+    "test-patterns",
+    "dependency-audit",
+    "changelog-generate",
+    "ci-pipeline"
+  ],
+  "modelStrategy": "mixed",
+  "mcp": []
+}
