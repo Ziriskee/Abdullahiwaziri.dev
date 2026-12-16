@@ -25,15 +25,9 @@ export default async function ProjectsPage() {
         highlight="designed & shipped"
         description="Every project here went to production. Filter by category or search the stack to find what's relevant to you."
       >
-        <div className="flex flex-wrap gap-3 pt-2">
-          <span className="rounded-full border border-white/10 bg-navy-900/60 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-muted">
-            {projects.length} case studies
-          </span>
-          {range ? (
-            <span className="rounded-full border border-white/10 bg-navy-900/60 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-muted">
-              {range}
-            </span>
-          ) : null}
+        <div className="flex flex-wrap gap-x-5 gap-y-1 pt-2 font-mono text-xs text-fg-3">
+          <span>{projects.length} case studies</span>
+          {range ? <span>{range}</span> : null}
         </div>
       </PageHero>
 

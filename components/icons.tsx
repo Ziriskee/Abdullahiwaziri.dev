@@ -128,15 +128,6 @@ export function LayersIcon(props: IconProps) {
   );
 }
 
-export function AwardIcon(props: IconProps) {
-  return (
-    <svg {...base} {...props}>
-      <circle cx="12" cy="9" r="5.5" />
-      <path d="m8.5 13.5-1.3 7L12 18l4.8 2.5-1.3-7" />
-    </svg>
-  );
-}
-
 export function CheckIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>

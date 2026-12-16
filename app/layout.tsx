@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ScrollProgress } from "@/components/motion";
-import { AuroraBackground } from "@/components/ui";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -40,11 +39,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
         />
       </head>
-      <body className="min-h-screen bg-navy-950 text-slate-fg antialiased">
-        <AuroraBackground />
+      <body className="min-h-screen bg-ink text-fg antialiased">
         <ScrollProgress />
         <Navbar />
         <main className="relative pt-24">{children}</main>

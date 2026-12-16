@@ -2,44 +2,33 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #03060f;
-  --color-navy-950: #060b1b;
-  --color-navy-900: #0a1226;
-  --color-navy-850: #0d1730;
-  --color-navy-800: #111d3a;
-  --color-navy-700: #1a2a4d;
-  --color-navy-600: #24395f;
+  /* One graphite ramp, tinted cool — the terminal-at-night world */
+  --color-ink: #0b0d10;
+  --color-panel: #12151a;
+  --color-panel-2: #171b21;
 
+  /* Three text roles */
+  --color-fg: #e9ecef;
+  --color-fg-2: #a6adb6;
+  --color-fg-3: #79818b;
+
+  /* One accent: prompt amber. --color-ok is semantic status only. */
   --color-accent: #ffb020;
-  --color-accent-soft: #ffd27a;
-  --color-accent-deep: #e08a00;
-  --color-aqua: #45d0ff;
-  --color-violet-glow: #9d8bff;
-  --color-mint: #37e0a6;
-
-  --color-slate-fg: #e6ecf8;
-  --color-slate-muted: #93a3c4;
+  --color-accent-2: #ffc34d;
+  --color-ok: #58c99a;
 
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial,
     sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "Cascadia Code", Menlo, monospace;
 
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade-in: fade-in 0.9s ease both;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-float-slow: float 11s ease-in-out infinite;
-  --animate-drift: drift 18s ease-in-out infinite alternate;
-  --animate-marquee: marquee 32s linear infinite;
-  --animate-shimmer: shimmer 2.6s linear infinite;
-  --animate-blink: blink 1.05s step-end infinite;
-  --animate-spin-slow: spin 16s linear infinite;
-  --animate-pulse-ring: pulse-ring 2.6s ease-out infinite;
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.7s ease both;
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 28px, 0);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
@@ -56,68 +45,6 @@
   }
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-14px);
-  }
-}
-
-@keyframes drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(40px, -30px, 0) scale(1.08);
-  }
-  100% {
-    transform: translate3d(-30px, 20px, 0) scale(0.96);
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes shimmer {
-  from {
-    background-position: 200% 0;
-  }
-  to {
-    background-position: -200% 0;
-  }
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.85);
-    opacity: 0.7;
-  }
-  80%,
-  100% {
-    transform: scale(1.7);
-    opacity: 0;
-  }
-}
-
 :root {
   color-scheme: dark;
 }
@@ -128,8 +55,8 @@ html {
 }
 
 body {
-  background-color: var(--color-navy-950);
-  color: var(--color-slate-fg);
+  background-color: var(--color-ink);
+  color: var(--color-fg);
   font-family: var(--font-sans);
   overflow-x: hidden;
   position: relative;
@@ -137,7 +64,7 @@ body {
 
 ::selection {
   background: var(--color-accent);
-  color: #0a1226;
+  color: var(--color-ink);
 }
 
 ::-webkit-scrollbar {
@@ -146,17 +73,17 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #060b1b;
+  background: var(--color-ink);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #24395f, #111d3a);
+  background: #2a2f36;
   border-radius: 999px;
-  border: 2px solid #060b1b;
+  border: 2px solid var(--color-ink);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, var(--color-accent-deep), #24395f);
+  background: #3a414a;
 }
 
 @utility container-page {
@@ -166,61 +93,25 @@ body {
   padding-inline: 1.25rem;
 }
 
-@utility text-gradient {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-accent-soft) 0%,
-    var(--color-accent) 40%,
-    var(--color-aqua) 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-@utility glass {
-  background: linear-gradient(
-    150deg,
-    rgba(17, 29, 58, 0.85) 0%,
-    rgba(10, 18, 38, 0.72) 100%
-  );
-  border: 1px solid rgba(148, 176, 232, 0.12);
-  backdrop-filter: blur(14px);
-}
-
-@utility grid-lines {
-  background-image: linear-gradient(rgba(148, 176, 232, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 176, 232, 0.06) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-@utility glow-accent {
-  box-shadow: 0 0 0 1px rgba(255, 176, 32, 0.24), 0 18px 60px -18px rgba(255, 176, 32, 0.55);
+/* Signature: the prompt marker before every section label */
+@utility prompt-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-fg-2);
 }
 
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 32px, 0);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 .reveal[data-visible="true"] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-}
-
-.card-hover {
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.45s ease, box-shadow 0.45s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-8px);
-  border-color: rgba(255, 176, 32, 0.4);
-  box-shadow: 0 28px 70px -32px rgba(255, 176, 32, 0.5),
-    0 0 0 1px rgba(255, 176, 32, 0.14);
 }
 
 .link-underline {
@@ -232,29 +123,18 @@ body {
   position: absolute;
   left: 0;
   bottom: -4px;
-  height: 2px;
+  height: 1px;
   width: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-accent), var(--color-aqua));
+  background: var(--color-accent);
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .link-underline:hover::after,
 .link-underline[data-active="true"]::after {
   transform: scaleX(1);
   transform-origin: left;
-}
-
-.shine {
-  background-image: linear-gradient(
-    100deg,
-    transparent 20%,
-    rgba(255, 210, 122, 0.55) 45%,
-    transparent 70%
-  );
-  background-size: 200% 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {

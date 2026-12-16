@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-import { CertificateCard } from "@/components/cards";
+import { CertificateRow } from "@/components/cards";
 import type { CertificateView } from "@/lib/data";
 
 export function CertificatesExplorer({
@@ -27,7 +27,7 @@ export function CertificatesExplorer({
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-wrap gap-2 rounded-3xl border border-white/8 bg-navy-900/45 p-4 backdrop-blur-sm">
+      <div className="flex flex-wrap gap-2 rounded-2xl border border-white/8 bg-panel p-4">
         {issuers.map((item) => {
           const active = item === issuer;
           return (
@@ -35,10 +35,10 @@ export function CertificatesExplorer({
               key={item}
               type="button"
               onClick={() => setIssuer(item)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ${
+              className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
                 active
-                  ? "bg-aqua text-navy-950 shadow-[0_10px_28px_-12px_rgba(69,208,255,0.9)]"
-                  : "border border-white/10 bg-navy-800/50 text-slate-muted hover:border-aqua/35 hover:text-white"
+                  ? "bg-accent text-ink"
+                  : "border border-white/10 text-fg-2 hover:border-white/25 hover:text-fg"
               }`}
             >
               {item}
@@ -47,19 +47,19 @@ export function CertificatesExplorer({
         })}
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="border-t border-white/8">
         {filtered.map((certificate, index) => (
           <div
             key={certificate.id}
             className="animate-fade-up"
             style={{ animationDelay: `${Math.min(index, 6) * 70}ms` }}
           >
-            <CertificateCard certificate={certificate} />
+            <CertificateRow certificate={certificate} />
           </div>
         ))}
       </div>
 
-      <p className="text-center font-mono text-[11px] uppercase tracking-[0.22em] text-slate-muted/70">
+      <p className="text-center font-mono text-xs text-fg-3">
         Showing {filtered.length} of {certificates.length} credentials
       </p>
     </div>

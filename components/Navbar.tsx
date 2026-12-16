@@ -42,10 +42,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
         scrolled
-          ? "border-b border-white/8 bg-navy-950/85 py-3 backdrop-blur-xl shadow-[0_18px_40px_-30px_rgba(0,0,0,0.9)]"
-          : "border-b border-transparent py-5"
+          ? "border-white/8 bg-ink/90 py-3 backdrop-blur-xl"
+          : "border-transparent bg-transparent py-5"
       }`}
     >
       <nav className="container-page flex items-center justify-between gap-4">
@@ -54,27 +54,24 @@ export function Navbar() {
           className="group flex items-center gap-3"
           aria-label={`${site.name} — home`}
         >
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-accent/30 bg-gradient-to-br from-accent/25 to-aqua/10 text-sm font-black tracking-tight text-accent-soft transition-transform duration-500 group-hover:rotate-6">
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-panel font-mono text-xs font-medium text-accent">
             {site.initials}
           </span>
           <span className="hidden flex-col leading-tight sm:flex">
-            <span className="text-sm font-bold text-white">{site.name}</span>
-            <span className="text-[11px] uppercase tracking-[0.2em] text-slate-muted">
-              {site.role}
-            </span>
+            <span className="text-sm font-medium text-fg">{site.name}</span>
+            <span className="font-mono text-xs text-fg-3">{site.role}</span>
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 rounded-full border border-white/8 bg-navy-900/60 p-1.5 backdrop-blur-lg md:flex">
+        <div className="hidden items-center gap-1 rounded-lg border border-white/8 bg-panel p-1.5 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              data-active={isActive(link.href)}
-              className={`relative rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ${
+              className={`rounded px-3 py-1.5 text-sm transition-colors duration-200 ${
                 isActive(link.href)
-                  ? "bg-accent/15 text-accent-soft"
-                  : "text-slate-muted hover:text-white"
+                  ? "text-accent"
+                  : "text-fg-2 hover:text-fg"
               }`}
             >
               {link.label}
@@ -85,7 +82,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-navy-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-soft hover:shadow-[0_16px_35px_-14px_rgba(255,176,32,0.8)] sm:inline-flex"
+            className="hidden rounded-lg bg-accent px-4 py-2 text-sm font-medium text-ink transition-colors duration-200 hover:bg-accent-2 sm:inline-flex"
           >
             Let&apos;s talk
           </Link>
@@ -94,7 +91,7 @@ export function Navbar() {
             onClick={() => setOpen((prev) => !prev)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-navy-900/70 text-slate-fg transition-colors duration-300 hover:border-accent/40 hover:text-accent md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-panel text-fg transition-colors duration-200 hover:border-white/20 md:hidden"
           >
             {open ? (
               <CloseIcon className="h-5 w-5" />
@@ -112,7 +109,7 @@ export function Navbar() {
             : "pointer-events-none -translate-y-3 opacity-0"
         }`}
       >
-        <div className="glass rounded-3xl p-4 shadow-2xl">
+        <div className="rounded-2xl border border-white/8 bg-panel p-2 shadow-2xl">
           <div className="flex flex-col gap-1">
             {navLinks.map((link, index) => (
               <Link
@@ -120,10 +117,10 @@ export function Navbar() {
                 href={link.href}
                 onClick={() => setOpen(false)}
                 style={{ transitionDelay: `${index * 45}ms` }}
-                className={`rounded-2xl px-4 py-3.5 text-base font-medium transition-colors duration-300 ${
+                className={`rounded-lg px-4 py-3 text-base transition-colors duration-200 ${
                   isActive(link.href)
-                    ? "bg-accent/15 text-accent-soft"
-                    : "text-slate-fg hover:bg-white/5"
+                    ? "bg-panel-2 text-accent"
+                    : "text-fg-2 hover:bg-white/[0.03] hover:text-fg"
                 }`}
               >
                 {link.label}
@@ -133,7 +130,7 @@ export function Navbar() {
           <Link
             href="/contact"
             onClick={() => setOpen(false)}
-            className="mt-3 flex items-center justify-center rounded-2xl bg-accent px-4 py-3.5 text-base font-semibold text-navy-950"
+            className="mt-2 flex items-center justify-center rounded-lg bg-accent px-4 py-3 text-base font-medium text-ink"
           >
             Start a project
           </Link>

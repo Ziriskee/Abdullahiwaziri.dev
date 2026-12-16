@@ -7,10 +7,9 @@ import { ArrowRight, CheckIcon } from "@/components/icons";
 type Status = "idle" | "loading" | "success";
 
 const fieldClass =
-  "w-full rounded-2xl border border-white/10 bg-navy-950/70 px-4 py-3.5 text-sm text-slate-fg placeholder:text-slate-muted/60 transition-all duration-300 focus:border-accent/55 focus:bg-navy-950 focus:outline-none focus:ring-2 focus:ring-accent/20";
+  "w-full rounded-lg border border-white/10 bg-panel-2 px-4 py-3 text-sm text-fg placeholder:text-fg-3 transition-colors duration-200 focus:border-accent/60 focus:outline-none";
 
-const labelClass =
-  "mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-slate-muted";
+const labelClass = "mb-2 block font-mono text-xs text-fg-3";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -39,20 +38,19 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex h-full min-h-104 flex-col items-center justify-center gap-5 rounded-3xl border border-mint/25 bg-navy-900/60 p-10 text-center backdrop-blur-sm animate-fade-up">
-        <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-mint/15 text-mint">
-          <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-mint/40" />
-          <CheckIcon className="relative h-8 w-8" />
+      <div className="flex min-h-[26rem] flex-col items-center justify-center gap-5 rounded-2xl border border-white/8 bg-panel p-10 text-center animate-fade-up">
+        <span className="flex h-12 w-12 items-center justify-center rounded-lg border border-white/10 bg-panel-2 text-ok">
+          <CheckIcon className="h-6 w-6" />
         </span>
-        <h3 className="text-2xl font-bold text-white">Email client opened</h3>
-        <p className="max-w-sm text-sm leading-relaxed text-slate-muted">
+        <h3 className="text-xl font-medium text-fg">Email client opened</h3>
+        <p className="max-w-sm text-sm leading-relaxed text-fg-2">
           Your default mail app should have opened with a pre-filled message. If
           not, you can email me directly at waziriabdullahi36@gmail.com.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="rounded-full border border-white/12 px-5 py-2.5 text-sm font-semibold text-slate-fg transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/45 hover:text-accent"
+          className="rounded-lg border border-white/12 px-5 py-2.5 text-sm font-medium text-fg transition-colors duration-200 hover:border-white/25 hover:bg-white/[0.03]"
         >
           Send another message
         </button>
@@ -63,7 +61,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-3xl border border-white/8 bg-navy-900/55 p-6 backdrop-blur-sm sm:p-8 max-md:mr-7"
+      className="space-y-5 rounded-2xl border border-white/8 bg-panel p-6 sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -126,13 +124,13 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-navy-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-soft hover:shadow-[0_18px_45px_-15px_rgba(255,176,32,0.75)] sm:w-auto"
+        className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-ink transition-colors duration-200 hover:bg-accent-2 sm:w-auto"
       >
         Send message
-        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
       </button>
 
-      <p className="text-xs text-slate-muted/80">
+      <p className="text-xs text-fg-3">
         Opens your mail app with a pre-filled email. No data is stored on any
         server.
       </p>

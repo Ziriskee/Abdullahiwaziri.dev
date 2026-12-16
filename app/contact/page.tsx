@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { MailIcon, PhoneIcon, PinIcon, socialIcons } from "@/components/icons";
 import { Reveal } from "@/components/motion";
-import { PageHero } from "@/components/ui";
+import { PageHero, Prompt } from "@/components/ui";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -45,40 +45,38 @@ export default function ContactPage() {
         description="Tell me about your product, your timeline and what success looks like. Every message lands straight in my inbox — no forms disappearing into the void."
       />
 
-      <section className="container-page grid gap-10 md:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:py-20">
+      <section className="container-page grid gap-10 py-16 lg:grid-cols-[0.85fr_1.15fr] lg:py-20">
         <Reveal className="space-y-6">
-          <div className="space-y-4 rounded-3xl border border-white/8 bg-navy-900/55 p-6 backdrop-blur-sm sm:p-8 max-md:mr-7">
-            <h2 className="text-xl font-bold text-white">Direct lines</h2>
+          <div className="space-y-4 rounded-2xl border border-white/8 bg-panel p-6 sm:p-8">
+            <h2 className="text-lg font-medium text-fg">Direct lines</h2>
             <ul className="space-y-4">
               {details.map((detail) => (
-                <li key={detail.label}>
-                  <div className="group flex items-start gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-accent/25 bg-accent/10 text-accent transition-transform duration-500 group-hover:-rotate-6">
-                      <detail.icon className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-muted">
-                        {detail.label}
+                <li key={detail.label} className="flex items-start gap-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-panel-2 text-fg-2">
+                    <detail.icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-xs text-fg-3">
+                      {detail.label}
+                    </p>
+                    {detail.href ? (
+                      <a
+                        href={detail.href}
+                        className="text-sm font-medium text-fg transition-colors duration-200 hover:text-accent"
+                      >
+                        {detail.value}
+                      </a>
+                    ) : (
+                      <p className="text-sm font-medium text-fg">
+                        {detail.value}
                       </p>
-                      {detail.href ? (
-                        <a
-                          href={detail.href}
-                          className="text-sm font-semibold text-slate-fg transition-colors duration-300 hover:text-accent"
-                        >
-                          {detail.value}
-                        </a>
-                      ) : (
-                        <p className="text-sm font-semibold text-slate-fg">
-                          {detail.value}
-                        </p>
-                      )}
-                    </div>
+                    )}
                   </div>
                 </li>
               ))}
             </ul>
 
-            <div className="flex flex-wrap gap-2.5 border-t border-white/8 pt-5">
+            <div className="flex flex-wrap gap-2 border-t border-white/8 pt-5">
               {site.socials.map((social) => {
                 const Icon = socialIcons[social.label];
                 return (
@@ -87,7 +85,7 @@ export default function ContactPage() {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-navy-800/60 px-3.5 py-2 text-xs font-medium text-slate-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-aqua/40 hover:text-aqua"
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3.5 py-2 text-xs font-medium text-fg-2 transition-colors duration-200 hover:border-white/25 hover:text-fg"
                   >
                     {Icon ? <Icon className="h-4 w-4" /> : null}
                     {social.handle}
@@ -97,34 +95,32 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-mint/20 bg-mint/[0.06] p-6 backdrop-blur-sm max-md:mr-7">
-            <p className="inline-flex items-center gap-2 text-sm font-semibold text-mint">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-mint" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-mint" />
-              </span>
+          <div className="rounded-2xl border border-white/8 bg-panel p-6">
+            <p className="flex items-center gap-2 text-sm font-medium text-fg">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ok" />
               {site.availability}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-muted">
+            <p className="mt-2 text-sm leading-relaxed text-fg-2">
               Two project slots open for next quarter. Response time averages
               under 24 hours.
             </p>
           </div>
 
-          <div className="space-y-3 max-md:mr-7">
+          <div className="space-y-3">
+            <Prompt>faq</Prompt>
             {faqs.map((faq, index) => (
               <details
                 key={faq.question}
-                className="group rounded-2xl border border-white/8 bg-navy-900/45 p-5 backdrop-blur-sm transition-colors duration-300 hover:border-accent/25"
+                className="group rounded-2xl border border-white/8 bg-panel p-5 transition-colors duration-200 hover:border-white/16"
                 open={index === 0}
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-fg">
                   {faq.question}
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/12 text-accent transition-transform duration-300 group-open:rotate-45">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-white/12 font-mono text-xs text-accent transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-slate-muted">
+                <p className="mt-3 text-sm leading-relaxed text-fg-2">
                   {faq.answer}
                 </p>
               </details>
