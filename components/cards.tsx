@@ -16,8 +16,9 @@ export function ProjectCard({
   compact?: boolean;
 }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/8 bg-panel transition-colors duration-200 hover:border-white/16 hover:bg-panel-2">
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/8">
+    <article className="group flex h-full flex-col rounded-[1.75rem] border border-line bg-sheer p-1.5 transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-line-2">
+      <div className="flex h-full flex-1 flex-col overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-panel transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:bg-panel-2">
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line">
         {project.coverUrl ? (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
@@ -54,25 +55,25 @@ export function ProjectCard({
           {project.stack.slice(0, compact ? 3 : 5).map((tech) => (
             <span
               key={tech}
-              className="rounded border border-white/10 px-2 py-0.5 text-xs text-fg-3"
+              className="rounded border border-line px-2 py-0.5 text-xs text-fg-3"
             >
               {tech}
             </span>
           ))}
           {project.stack.length > (compact ? 3 : 5) ? (
-            <span className="rounded border border-white/10 px-2 py-0.5 text-xs text-fg-3">
+            <span className="rounded border border-line px-2 py-0.5 text-xs text-fg-3">
               +{project.stack.length - (compact ? 3 : 5)}
             </span>
           ) : null}
         </div>
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/8 pt-4">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4">
           <Link
             href={`/projects/${project.slug}`}
-            className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-fg-2 transition-colors duration-200 hover:text-accent"
+            className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-fg-2 transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:text-accent-text"
           >
             Case study
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
           </Link>
           <div className="flex items-center gap-2">
             {project.repoUrl ? (
@@ -81,7 +82,7 @@ export function ProjectCard({
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label={`${project.title} source code`}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-fg-3 transition-colors duration-200 hover:border-white/25 hover:text-fg"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-fg-3 transition-[border-color,color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-line-2 hover:text-fg active:scale-[0.98]"
               >
                 <GithubIcon className="h-4 w-4" />
               </a>
@@ -92,13 +93,14 @@ export function ProjectCard({
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label={`${project.title} live site`}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-fg-3 transition-colors duration-200 hover:border-white/25 hover:text-fg"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-fg-3 transition-[border-color,color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-line-2 hover:text-fg active:scale-[0.98]"
               >
                 <ExternalLink className="h-4 w-4" />
               </a>
             ) : null}
           </div>
         </div>
+      </div>
       </div>
     </article>
   );
@@ -110,7 +112,7 @@ export function CertificateRow({
   certificate: CertificateView;
 }) {
   return (
-    <article className="group grid gap-3 border-b border-white/8 py-5 md:grid-cols-[1fr_auto] md:items-center md:gap-6">
+    <article className="group grid gap-3 border-b border-line py-5 md:grid-cols-[1fr_auto] md:items-center md:gap-6">
       <div className="space-y-2">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h3 className="text-base font-medium text-fg">{certificate.title}</h3>
@@ -125,7 +127,7 @@ export function CertificateRow({
           {certificate.skills.map((skill) => (
             <span
               key={skill}
-              className="rounded border border-white/10 px-2 py-0.5 text-xs text-fg-3"
+              className="rounded border border-line px-2 py-0.5 text-xs text-fg-3"
             >
               {skill}
             </span>
@@ -143,7 +145,7 @@ export function CertificateRow({
             href={certificate.credentialUrl}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-fg-2 transition-colors duration-200 hover:text-accent"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-fg-2 transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:text-accent-text"
           >
             Verify
             <ArrowUpRight className="h-4 w-4" />

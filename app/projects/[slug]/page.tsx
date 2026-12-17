@@ -41,13 +41,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   return (
     <article className="pb-10">
-      <section className="border-b border-white/8 py-14 lg:py-20">
+      <section className="border-b border-line py-24">
         <div className="container-page space-y-8">
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-fg-2 transition-colors duration-200 hover:text-accent"
+            className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-fg-2 transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:text-accent-text"
           >
-            <ArrowRight className="h-4 w-4 rotate-180 transition-transform duration-200 group-hover:-translate-x-0.5" />
+            <ArrowRight className="h-4 w-4 rotate-180 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-x-0.5" />
             Back to all projects
           </Link>
 
@@ -69,10 +69,15 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="group inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:bg-accent-2"
+                    className="group inline-flex min-h-11 items-center gap-3 rounded-full bg-accent px-6 py-3 pr-1.5 text-sm font-medium text-ink transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-accent-2 active:scale-[0.98]"
                   >
                     Visit live site
-                    <ExternalLink className="h-4 w-4" />
+                    <span
+                      aria-hidden
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-chip transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-px group-hover:scale-105"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                    </span>
                   </a>
                 ) : null}
                 {project.repoUrl ? (
@@ -80,34 +85,41 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/12 px-5 py-2.5 text-sm font-medium text-fg transition-colors duration-200 hover:border-white/25 hover:bg-white/[0.03]"
+                    className="group inline-flex min-h-11 items-center gap-3 rounded-full border border-line px-6 py-3 pr-1.5 text-sm font-medium text-fg transition-[background-color,border-color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-line-2 hover:bg-sheer active:scale-[0.98]"
                   >
-                    <GithubIcon className="h-4 w-4" />
                     Source code
+                    <span
+                      aria-hidden
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-chip transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-px group-hover:scale-105"
+                    >
+                      <GithubIcon className="h-4 w-4" />
+                    </span>
                   </a>
                 ) : null}
               </div>
             </div>
 
             <div className="animate-fade-in">
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-panel p-2">
-                {project.coverUrl ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={project.coverUrl}
-                    alt={`${project.title} cover`}
-                    className="aspect-[16/10] w-full rounded-lg object-cover"
-                  />
-                ) : (
-                  <div className="aspect-[16/10] w-full rounded-lg bg-panel-2" />
-                )}
+              <div className="rounded-[1.75rem] border border-line bg-sheer p-1.5">
+                <div className="overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-panel-2">
+                  {project.coverUrl ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={project.coverUrl}
+                      alt={`${project.title} cover`}
+                      className="aspect-[16/10] w-full object-cover"
+                    />
+                  ) : (
+                    <div className="aspect-[16/10] w-full bg-panel-2" />
+                  )}
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="container-page grid gap-10 py-16 lg:grid-cols-[1.4fr_0.6fr]">
+      <section className="container-page grid gap-10 py-24 lg:grid-cols-[1.4fr_0.6fr]">
         <Reveal className="space-y-8">
           <div className="space-y-4">
             <h2 className="text-2xl font-medium tracking-tight text-fg">
@@ -126,9 +138,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               {project.highlights.map((highlight) => (
                 <li
                   key={highlight}
-                  className="flex items-start gap-3 rounded-2xl border border-white/8 bg-panel p-4"
+                  className="flex items-start gap-3 rounded-2xl border border-line bg-panel p-4"
                 >
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded border border-white/10 bg-panel-2 text-ok">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded border border-line bg-panel-2 text-ok">
                     <CheckIcon className="h-3.5 w-3.5" />
                   </span>
                   <span className="text-sm leading-relaxed text-fg-2">
@@ -141,7 +153,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </Reveal>
 
         <Reveal delay={120}>
-          <aside className="sticky top-28 space-y-6 rounded-2xl border border-white/8 bg-panel p-6">
+          <aside className="sticky top-28 rounded-[1.75rem] border border-line bg-sheer p-1.5">
+            <div className="space-y-6 rounded-[calc(1.75rem-0.375rem)] bg-panel-2 p-6">
             {meta.map((item) => (
               <div key={item.label}>
                 <Prompt>{item.label}</Prompt>
@@ -156,7 +169,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded border border-white/10 px-2 py-0.5 text-xs text-fg-2"
+                    className="rounded border border-line px-2 py-0.5 text-xs text-fg-2"
                   >
                     {tech}
                   </span>
@@ -166,6 +179,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <PrimaryLink href="/contact" className="w-full justify-center">
               Build something similar
             </PrimaryLink>
+            </div>
           </aside>
         </Reveal>
       </section>
@@ -178,7 +192,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item, index) => (
-              <Reveal key={item.id} delay={index * 100}>
+              <Reveal key={item.id} delay={index * 100} className="h-full">
                 <ProjectCard project={item} compact />
               </Reveal>
             ))}

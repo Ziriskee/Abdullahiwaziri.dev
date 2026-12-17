@@ -62,16 +62,6 @@ export const site = {
       items: ["Git", "GitHub", "VS Code", "AI Prompting"],
     },
   ],
-  marquee: [
-    "Python",
-    "Django",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Tailwind CSS",
-    "PostgreSQL",
-    "JavaScript",
-  ],
   experience: [
     {
       company: "Earlycode Institute",

@@ -7,7 +7,7 @@ import { ArrowRight, CheckIcon } from "@/components/icons";
 type Status = "idle" | "loading" | "success";
 
 const fieldClass =
-  "w-full rounded-lg border border-white/10 bg-panel-2 px-4 py-3 text-sm text-fg placeholder:text-fg-3 transition-colors duration-200 focus:border-accent/60 focus:outline-none";
+  "w-full rounded-lg border border-line bg-panel-2 px-4 py-3 text-sm text-fg placeholder:text-fg-3 transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] focus:border-accent-text/60 focus:outline-none";
 
 const labelClass = "mb-2 block font-mono text-xs text-fg-3";
 
@@ -38,8 +38,9 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex min-h-[26rem] flex-col items-center justify-center gap-5 rounded-2xl border border-white/8 bg-panel p-10 text-center animate-fade-up">
-        <span className="flex h-12 w-12 items-center justify-center rounded-lg border border-white/10 bg-panel-2 text-ok">
+      <div className="rounded-[1.75rem] border border-line bg-sheer p-1.5 animate-fade-up">
+        <div className="flex min-h-[26rem] flex-col items-center justify-center gap-5 rounded-[calc(1.75rem-0.375rem)] bg-panel-2 p-10 text-center">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-ink text-ok">
           <CheckIcon className="h-6 w-6" />
         </span>
         <h3 className="text-xl font-medium text-fg">Email client opened</h3>
@@ -50,10 +51,11 @@ export function ContactForm() {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="rounded-lg border border-white/12 px-5 py-2.5 text-sm font-medium text-fg transition-colors duration-200 hover:border-white/25 hover:bg-white/[0.03]"
+          className="inline-flex min-h-11 items-center rounded-full border border-line px-6 py-3 text-sm font-medium text-fg transition-[background-color,border-color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-line-2 hover:bg-sheer active:scale-[0.98]"
         >
           Send another message
         </button>
+        </div>
       </div>
     );
   }
@@ -61,8 +63,9 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-white/8 bg-panel p-6 sm:p-8"
+      className="rounded-[1.75rem] border border-line bg-sheer p-1.5"
     >
+      <div className="space-y-5 rounded-[calc(1.75rem-0.375rem)] bg-panel-2 p-6 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label className={labelClass} htmlFor="name">
@@ -124,16 +127,22 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-ink transition-colors duration-200 hover:bg-accent-2 sm:w-auto"
+        className="group inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-full bg-accent px-6 py-3 pr-1.5 text-sm font-medium text-ink transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-accent-2 active:scale-[0.98] sm:w-auto"
       >
         Send message
-        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+        <span
+          aria-hidden
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-chip transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-px group-hover:scale-105"
+        >
+          <ArrowRight className="h-4 w-4" />
+        </span>
       </button>
 
       <p className="text-xs text-fg-3">
         Opens your mail app with a pre-filled email. No data is stored on any
         server.
       </p>
+      </div>
     </form>
   );
 }

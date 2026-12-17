@@ -42,7 +42,7 @@ export function Hero() {
           <Reveal delay={320}>
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <span className="font-mono text-xs text-fg-3">Find me</span>
-              <span aria-hidden className="h-px w-10 bg-white/15" />
+              <span aria-hidden className="h-px w-10 bg-line-2" />
               <div className="flex gap-2">
                 {site.socials.map((social) => {
                   const Icon = socialIcons[social.label];
@@ -53,7 +53,7 @@ export function Hero() {
                       target="_blank"
                       rel="noreferrer noopener"
                       aria-label={social.label}
-                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-panel text-fg-2 transition-colors duration-200 hover:border-accent/40 hover:text-accent"
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-panel text-fg-2 transition-[border-color,color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-accent-text/40 hover:text-accent-text active:scale-[0.98]"
                     >
                       {Icon ? (
                         <Icon className="h-[18px] w-[18px]" />
@@ -69,25 +69,27 @@ export function Hero() {
         </div>
 
         <Reveal delay={200} className="mx-auto w-full max-w-md">
-          <div className="rounded-2xl border border-white/10 bg-panel p-2">
-            <div className="overflow-hidden rounded-lg">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/avatar.png"
-                alt={`Illustrated portrait of ${site.name}`}
-                className="h-full w-full object-cover"
-              />
-            </div>
-
-            <div className="flex items-center justify-between gap-3 px-2 py-3">
-              <div>
-                <p className="text-sm font-medium text-fg">{site.name}</p>
-                <p className="font-mono text-xs text-fg-3">{site.location}</p>
+          <div className="rounded-[1.75rem] border border-line bg-sheer p-1.5">
+            <div className="overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-panel-2">
+              <div className="overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/avatar.png"
+                  alt={`Illustrated portrait of ${site.name}`}
+                  className="h-full w-full object-cover"
+                />
               </div>
-              <span className="flex shrink-0 items-center gap-2 text-xs text-fg-2">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ok" />
-                Open to work
-              </span>
+
+              <div className="flex items-center justify-between gap-3 px-4 py-4">
+                <div>
+                  <p className="text-sm font-medium text-fg">{site.name}</p>
+                  <p className="font-mono text-xs text-fg-3">{site.location}</p>
+                </div>
+                <span className="flex shrink-0 items-center gap-2 text-xs text-fg-2">
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ok" />
+                  Open to work
+                </span>
+              </div>
             </div>
           </div>
         </Reveal>
@@ -95,7 +97,8 @@ export function Hero() {
 
       <div className="container-page mt-16">
         <Reveal delay={120}>
-          <dl className="grid grid-cols-2 gap-6 rounded-2xl border border-white/8 bg-panel p-6 sm:grid-cols-4">
+          <div className="rounded-[1.75rem] border border-line bg-sheer p-1.5">
+            <dl className="grid grid-cols-2 gap-6 rounded-[calc(1.75rem-0.375rem)] bg-panel-2 p-6 sm:grid-cols-4 sm:p-8">
             {site.stats.map((stat) => (
               <div key={stat.label} className="text-left">
                 <dt className="sr-only">{stat.label}</dt>
@@ -110,7 +113,8 @@ export function Hero() {
                 </dd>
               </div>
             ))}
-          </dl>
+            </dl>
+          </div>
         </Reveal>
       </div>
     </section>

@@ -27,27 +27,30 @@ export function CertificatesExplorer({
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-wrap gap-2 rounded-2xl border border-white/8 bg-panel p-4">
-        {issuers.map((item) => {
-          const active = item === issuer;
-          return (
-            <button
-              key={item}
-              type="button"
-              onClick={() => setIssuer(item)}
-              className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
-                active
-                  ? "bg-accent text-ink"
-                  : "border border-white/10 text-fg-2 hover:border-white/25 hover:text-fg"
-              }`}
-            >
-              {item}
-            </button>
-          );
-        })}
+      <div className="rounded-[1.75rem] border border-line bg-sheer p-1.5">
+        <div className="flex flex-wrap gap-2 rounded-[calc(1.75rem-0.375rem)] bg-panel-2 p-4">
+          {issuers.map((item) => {
+            const active = item === issuer;
+            return (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setIssuer(item)}
+                aria-pressed={active}
+                className={`inline-flex min-h-11 items-center rounded-full px-4 py-2.5 text-sm font-medium transition-[background-color,border-color,color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] ${
+                  active
+                    ? "bg-accent text-ink"
+                    : "border border-line text-fg-2 hover:border-line-2 hover:text-fg"
+                }`}
+              >
+                {item}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="border-t border-white/8">
+      <div className="border-t border-line">
         {filtered.map((certificate, index) => (
           <div
             key={certificate.id}

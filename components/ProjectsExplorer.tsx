@@ -30,7 +30,8 @@ export function ProjectsExplorer({ projects }: { projects: ProjectView[] }) {
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-col gap-4 rounded-2xl border border-white/8 bg-panel p-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="rounded-[1.75rem] border border-line bg-sheer p-1.5">
+        <div className="flex flex-col gap-4 rounded-[calc(1.75rem-0.375rem)] bg-panel-2 p-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-2">
           {categories.map((item) => {
             const active = item === category;
@@ -39,10 +40,11 @@ export function ProjectsExplorer({ projects }: { projects: ProjectView[] }) {
                 key={item}
                 type="button"
                 onClick={() => setCategory(item)}
-                className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                aria-pressed={active}
+                className={`inline-flex min-h-11 items-center rounded-full px-4 py-2.5 text-sm font-medium transition-[background-color,border-color,color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] ${
                   active
                     ? "bg-accent text-ink"
-                    : "border border-white/10 text-fg-2 hover:border-white/25 hover:text-fg"
+                    : "border border-line text-fg-2 hover:border-line-2 hover:text-fg"
                 }`}
               >
                 {item}
@@ -59,7 +61,7 @@ export function ProjectsExplorer({ projects }: { projects: ProjectView[] }) {
             fill="none"
             stroke="currentColor"
             strokeWidth={1.6}
-            className="pointer-events-none absolute left-3.5 h-4 w-4 text-fg-3"
+            className="pointer-events-none absolute left-4 h-4 w-4 text-fg-3"
           >
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.2-3.2" strokeLinecap="round" />
@@ -68,13 +70,14 @@ export function ProjectsExplorer({ projects }: { projects: ProjectView[] }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search stack or title..."
-            className="w-full rounded-lg border border-white/10 bg-panel-2 py-2.5 pl-10 pr-4 text-sm text-fg placeholder:text-fg-3 transition-colors duration-200 focus:border-accent/60 focus:outline-none"
+            className="min-h-11 w-full rounded-full border border-line bg-ink py-3 pl-11 pr-5 text-sm text-fg placeholder:text-fg-3 transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] focus:border-accent-text/60 focus:outline-none"
           />
         </label>
+        </div>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-white/12 bg-panel/40 p-16 text-center">
+        <div className="rounded-[1.75rem] border border-dashed border-line bg-sheer p-16 text-center">
           <p className="text-lg font-medium text-fg">
             No projects match that filter
           </p>
@@ -87,7 +90,7 @@ export function ProjectsExplorer({ projects }: { projects: ProjectView[] }) {
               setCategory("All");
               setQuery("");
             }}
-            className="mt-6 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:bg-accent-2"
+            className="mt-6 inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-ink transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-accent-2 active:scale-[0.98]"
           >
             Reset filters
           </button>
@@ -97,7 +100,7 @@ export function ProjectsExplorer({ projects }: { projects: ProjectView[] }) {
           {filtered.map((project, index) => (
             <div
               key={project.id}
-              className="animate-fade-up"
+              className="h-full animate-fade-up"
               style={{ animationDelay: `${Math.min(index, 6) * 70}ms` }}
             >
               <ProjectCard project={project} />

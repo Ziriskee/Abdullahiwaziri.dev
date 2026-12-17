@@ -84,7 +84,7 @@ export function ScrollProgress() {
   return (
     <div className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-transparent">
       <div
-        className="h-full origin-left bg-accent transition-transform duration-150 ease-out"
+        className="h-full origin-left bg-accent transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
         style={{ transform: `scaleX(${progress / 100})` }}
       />
     </div>

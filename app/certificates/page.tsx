@@ -31,24 +31,26 @@ export default async function CertificatesPage() {
         description="I keep learning in public. Each credential below links out to its verification page — filter by issuing organisation to explore."
       />
 
-      <section className="container-page md:py-14">
+      <section className="container-page py-24">
         <div className="grid gap-4 sm:grid-cols-3">
           {summary.map((item, index) => (
-            <Reveal key={item.label} delay={index * 90}>
-              <div className="rounded-2xl border border-white/8 bg-panel p-6">
-                <p className="text-3xl font-medium tabular-nums text-fg">
-                  {item.value}
-                </p>
-                <p className="mt-1 font-mono text-xs text-fg-3">
-                  {item.label}
-                </p>
+            <Reveal key={item.label} delay={index * 90} className="h-full">
+              <div className="h-full rounded-[1.75rem] border border-line bg-sheer p-1.5">
+                <div className="h-full rounded-[calc(1.75rem-0.375rem)] bg-panel-2 p-6">
+                  <p className="text-3xl font-medium tabular-nums text-fg">
+                    {item.value}
+                  </p>
+                  <p className="mt-1 font-mono text-xs text-fg-3">
+                    {item.label}
+                  </p>
+                </div>
               </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="container-page pt-4 pb-16">
+      <section className="container-page pb-24">
         <CertificatesExplorer certificates={certificates} />
       </section>
     </>

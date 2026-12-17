@@ -3,7 +3,7 @@ import { GhostLink, PrimaryLink } from "@/components/ui";
 export default function NotFound() {
   return (
     <section className="container-page flex min-h-[70vh] flex-col items-center justify-center gap-6 py-24 text-center">
-      <p className="animate-fade-up font-mono text-sm text-accent">
+      <p className="animate-fade-up font-mono text-sm text-accent-text">
         {"// error 404"}
       </p>
       <h1 className="animate-fade-up text-5xl font-medium tracking-tight text-fg sm:text-7xl">

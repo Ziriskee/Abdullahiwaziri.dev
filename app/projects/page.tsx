@@ -31,7 +31,7 @@ export default async function ProjectsPage() {
         </div>
       </PageHero>
 
-      <section className="container-page py-16 lg:py-20">
+      <section className="container-page py-24">
         <ProjectsExplorer projects={projects} />
       </section>
     </>
