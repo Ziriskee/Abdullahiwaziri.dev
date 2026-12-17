@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start"
   },
@@ -13,6 +13,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@next/swc-win32-x64-msvc": "^16.2.12",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.1.2",
     "@types/react": "^19.2.18",
